@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/general.css">
+    <link rel="stylesheet" href="styles/youtube2.css">
+  </head>
+  <body>
+    
+    <img class="youtube-logo" src="Youtube_logo.webp">
+
+
+     <script>
+    // Check if the user has seen the splash screen in this session
+    if (sessionStorage.getItem('splashShown')) {
+        // If they have seen it, skip straight to the second page
+        window.location.replace("youtube.html");
+    } else {
+        // If they haven't seen it, set the "flag" and wait 3 seconds
+        sessionStorage.setItem('splashShown', 'true');
+        
+        setTimeout(function() {
+            window.location.replace("youtube.html");
+        }, 3000); // 3000 = 2 seconds
+    }
+</script>
+  </body>
+</html>
